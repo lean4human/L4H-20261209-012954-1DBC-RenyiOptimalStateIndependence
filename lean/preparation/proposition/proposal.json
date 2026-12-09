@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=(x_i)$ and $Y=(y_j)$ be orthonormal bases of a finite-dimensional complex Hilbert space, with overlap unitary $U_{ij}=\\langle x_i,y_j\\rangle$. For a density matrix $\\rho$, put $p_X^\\rho(i)=\\langle x_i,\\rho x_i\\rangle$ and $p_Y^\\rho(j)=\\langle y_j,\\rho y_j\\rangle$.",
+      "id": "states-and-measurements",
+      "lean_fragment": "{ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_t(p)=\\frac{\\log\\sum_i p_i^t}{1-t}\\quad(t\\ne1),\\qquad",
+      "id": "entropy",
+      "lean_fragment": "if α = 1 then ∑ i, Real.negMulLog (p i)\n  else Real.log (∑ i, if p i = 0 then 0 else (p i) ^ α) / (1 - α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At orders $(\\alpha,\\beta)$, call $\\rho$ Pareto optimal if every density matrix $\\sigma$ with",
+      "id": "pareto-optimality",
+      "lean_fragment": "∀ σ : renyiDensityState d, renyiBelow U α β σ ρ → renyiBelow U α β ρ σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $U$, is every state that is Pareto optimal at one finite dual pair $(\\alpha,\\beta)$ also Pareto optimal at every finite dual pair $(\\alpha',\\beta')$, where all four orders are strictly greater than $1/2$",
+      "id": "transfer",
+      "lean_fragment": "∀ (d : ℕ) (U : Matrix.unitaryGroup (Fin d) ℂ) (α β α' β' : ℝ),\n    1 / 2 < α → 1 / 2 < β → 1 / 2 < α' → 1 / 2 < β' →\n    1 / α + 1 / β = 2 → 1 / α' + 1 / β' = 2 →\n    ∀ ρ : renyiDensityState d, renyiOptimal U α β ρ → renyiOptimal U α' β' ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
+  "reading": {
+    "en": {
+      "contribution": "The target registers the complete universal state-transfer conjecture V.8 in the finite interior dual-pair range. The overlap unitary and the density state are held fixed. Every density matrix is admitted as a competitor.",
+      "credit": "Kais Abdelkhalek, René Schwonnek, Hans Maassen, Fabian Furrer, Jörg Duhme, Philippe Raynal, Berthold-Georg Englert and Reinhard F. Werner posed V.8 in Optimality of entropic uncertainty relations (arXiv:1509.00398v1, 1 September 2015, §V.E pp. 21–22). Corollary IV.4 proves the equality-state case. TrureTuring’s fixed result at 780a0667dd08f5c8c192a3aac162200c3af08b9a supplies a qutrit counterexample.",
+      "motivation": "Characterizing the lower Pareto boundary of two measurement entropies for every compatible pair of Rényi orders is a difficult optimization problem. One common set of optimal states would simplify that task.",
+      "statement": "Let $X=(x_i)$ and $Y=(y_j)$ be orthonormal bases of a finite-dimensional complex Hilbert space, with overlap unitary $U_{ij}=\\langle x_i,y_j\\rangle$. For a density matrix $\\rho$, put $p_X^\\rho(i)=\\langle x_i,\\rho x_i\\rangle$ and $p_Y^\\rho(j)=\\langle y_j,\\rho y_j\\rangle$.\n\nFor a finite positive order $t$, write\n$$\nH_t(p)=\\frac{\\log\\sum_i p_i^t}{1-t}\\quad(t\\ne1),\\qquad\nH_1(p)=-\\sum_i p_i\\log p_i ,\n$$\nwith the continuous convention for zero masses. At orders $(\\alpha,\\beta)$, call $\\rho$ Pareto optimal if every density matrix $\\sigma$ with\n$$\nH_\\alpha(p_X^\\sigma)\\le H_\\alpha(p_X^\\rho),\\qquad\nH_\\beta(p_Y^\\sigma)\\le H_\\beta(p_Y^\\rho)\n$$\nhas equality in both coordinates.\n\nFor every fixed $U$, is every state that is Pareto optimal at one finite dual pair $(\\alpha,\\beta)$ also Pareto optimal at every finite dual pair $(\\alpha',\\beta')$, where all four orders are strictly greater than $1/2$ and\n$$\n\\frac1\\alpha+\\frac1\\beta=2,\\qquad \\frac1{\\alpha'}+\\frac1{\\beta'}=2?\n$$",
+      "title": "Abdelkhalek et al., Conjecture V.8 on independence of optimal states from the Rényi orders"
+    },
+    "zh": {
+      "contribution": "题面完整登记猜想 V.8 在有限内点对偶阶数对上的全称命题。固定重叠酉矩阵和被比较的同一个密度态，允许所有密度矩阵作为竞争态。",
+      "credit": "Kais Abdelkhalek、René Schwonnek、Hans Maassen、Fabian Furrer、Jörg Duhme、Philippe Raynal、Berthold-Georg Englert 和 Reinhard F. Werner 在 2015 年 9 月 1 日的 arXiv:1509.00398v1 第 V.E 节第 21–22 页提出猜想 V.8。推论 IV.4 已证 Maassen–Uffink 等号态的情形。TrureTuring 的固定提交 780a0667dd08f5c8c192a3aac162200c3af08b9a 提供三维反例。",
+      "motivation": "对两组量子测量的熵权衡求出各对偶 Rényi 阶数下的帕累托边界是一个困难的优化问题。若所有阶数对共享一组最优态，就可大幅简化该优化。",
+      "statement": "设 $X=(x_i)$ 和 $Y=(y_j)$ 是有限维复希尔伯特空间的两组标准正交基，其重叠酉矩阵为 $U_{ij}=\\langle x_i,y_j\\rangle$。对任意密度矩阵 $\\rho$，记 $p_X^\\rho(i)=\\langle x_i,\\rho x_i\\rangle$、$p_Y^\\rho(j)=\\langle y_j,\\rho y_j\\rangle$。\n\n对有限的正阶数 $t$，记\n$$\nH_t(p)=\\frac{\\log\\sum_i p_i^t}{1-t}\\quad(t\\ne1),\\qquad\nH_1(p)=-\\sum_i p_i\\log p_i ,\n$$\n其中概率为零的项按连续延拓取值。若对每个满足\n$$\nH_\\alpha(p_X^\\sigma)\\le H_\\alpha(p_X^\\rho),\\qquad\nH_\\beta(p_Y^\\sigma)\\le H_\\beta(p_Y^\\rho)\n$$\n的密度矩阵 $\\sigma$，两个不等式均取等号，就称 $\\rho$ 在阶数对 $(\\alpha,\\beta)$ 下帕累托最优。\n\n对任意固定的 $U$，若同一个态在有限对偶对 $(\\alpha,\\beta)$ 下帕累托最优，它是否在每个有限对偶对 $(\\alpha',\\beta')$ 下也帕累托最优？四个阶数均严格大于 $1/2$，并且\n$$\n\\frac1\\alpha+\\frac1\\beta=2,\\qquad \\frac1{\\alpha'}+\\frac1{\\beta'}=2 .\n$$",
+      "title": "Abdelkhalek 等人的猜想 V.8：最优态是否独立于 Rényi 熵的阶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012954-1DBC-RenyiOptimalStateIndependence",
+  "review_scope": {
+    "boundary_cases": "Order one uses Shannon entropy, zero probability contributions use the continuous value, identical pairs give reflexive transfer, and dimension zero has no states. The extreme dual pair is expressly excluded in the source.",
+    "correspondence": {
+      "conclusion": "The same density matrix remains Pareto optimal at every other interior dual pair once it is optimal at one such pair.",
+      "correspondence": "All four substantive clauses in the frozen manuscript have explicit matching Lean definitions and quantifiers. Each pair of weak inequalities in both directions is equivalent to entropy equality. The amplitudes and probability laws are expressed in X coordinates.",
+      "definitions": "Finite quantum states are positive semidefinite complex trace-one matrices. Changing coordinates to X gives real diagonal measurement laws for rho and Uᴴ rho U. The entropy and Pareto ordering definitions are the ones in the fixed paper, with an allowed common natural log base.",
+      "hypotheses": "Arbitrary unitary overlap, arbitrary finite dimension, fixed rho, two pairs of real orders each strictly greater than one half and satisfying Eq. (2).",
+      "reviewer": "site-review-_U4CHdXXnuJktjmQ79oDOIrl3uZygrAxET3Vr_1DJ5U",
+      "scope": "The complete V.8 conjecture as posed in the fixed preprint. Its later endpoint exclusion is respected. V.6, V.7, V.9, and the earlier Englert et al. Shannon/Hadamard proposal have distinct scopes.",
+      "source_statement": "arXiv:1509.00398v1, §V.E, Conjecture V.8 on p. 21 and the explicit endpoint exclusion on p. 22. Eq. (2) on p. 2 and §II on p. 4 supply its duality, entropy and optimality definitions."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib CStarMatrix, Matrix.Order, NegMulLog and UnitaryGroup. Its sha256 matches the review coordinates and original publication input. The submitted proof references the single pinned TrureTuring result.",
+    "domains": "Finite-dimensional complex Hilbert spaces represented in an orthonormal basis by Fin d. The state and competitor range over all PSD trace-one matrices. The unitary group is unrestricted.",
+    "nonvacuity": "The two actual pairs (1,1) and (3/5,3) and the three-dimensional real orthogonal overlap in the pinned proof satisfy the domain and duality conditions. The first standard basis projector is optimal at the first pair among all density matrices, and a second projector strictly improves the second entropy at the second pair.",
+    "preparer": "site-publication-f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
+    "reviewer": "site-review-_U4CHdXXnuJktjmQ79oDOIrl3uZygrAxET3Vr_1DJ5U",
+    "source_sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c",
+    "target_digest": "436de4344c154aebdceb16d7a14c995b4f54e4d844a240e3ec5a40a6b7da9e9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kais Abdelkhalek",
+      "René Schwonnek",
+      "Hans Maassen",
+      "Fabian Furrer",
+      "Jörg Duhme",
+      "Philippe Raynal",
+      "Berthold-Georg Englert",
+      "Reinhard F. Werner"
+    ],
+    "locator": "Section V.E, Conjecture V.8, PDF p. 21, and the exclusion of $\\{1/2,\\infty\\}$ on pp. 21–22. Equation (2), p. 2, gives duality. Section II, p. 4, gives entropy and Pareto optimality.",
+    "path": "README.md",
+    "prior_credit": "Abdelkhalek et al. pose Conjecture V.8 and provide numerical motivation in Figure 4. Their Corollary IV.4 establishes transfer for states saturating the Maassen–Uffink bound. TrureTuring refutes Conjecture V.8 in D5.S3.Quantum.Information.RenyiOptimalStateDependenceRefutation.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a. For one three-dimensional overlap unitary, the first standard-basis projector is optimal at (1,1) among all density matrices. The second projector strictly dominates it at (3/5,3).",
+    "revision": "f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
+    "sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c"
+  },
+  "source_digest": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c",
+  "sources": {
+    "README.md": {
+      "sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\n/-- A positive semidefinite complex matrix of trace one. -/\ndef renyiDensityState (d : ℕ) :=\n  {ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- Outcome probabilities in the standard basis. -/\ndef renyiPX {d : ℕ} (ρ : renyiDensityState d) (i : Fin d) : ℝ :=\n  ((CStarMatrix.ofMatrix.symm ρ.val) i i).re\n\n/-- Outcome probabilities in the basis given by the columns of the overlap matrix. -/\ndef renyiPY {d : ℕ} (U : Matrix.unitaryGroup (Fin d) ℂ)\n    (ρ : renyiDensityState d) (j : Fin d) : ℝ :=\n  (((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * CStarMatrix.ofMatrix.symm ρ.val *\n    (U : Matrix (Fin d) (Fin d) ℂ)) j j).re\n\n/-- Finite-order Rényi entropy in nats, with Shannon entropy at order one. -/\nnoncomputable def renyiEntropy {d : ℕ} (α : ℝ) (p : Fin d → ℝ) : ℝ :=\n  if α = 1 then ∑ i, Real.negMulLog (p i)\n  else Real.log (∑ i, if p i = 0 then 0 else (p i) ^ α) / (1 - α)\n\ndef renyiBelow {d : ℕ} (U : Matrix.unitaryGroup (Fin d) ℂ) (α β : ℝ)\n    (ρ σ : renyiDensityState d) : Prop :=\n  renyiEntropy α (renyiPX ρ) ≤ renyiEntropy α (renyiPX σ) ∧\n  renyiEntropy β (renyiPY U ρ) ≤ renyiEntropy β (renyiPY U σ)\n\ndef renyiOptimal {d : ℕ} (U : Matrix.unitaryGroup (Fin d) ℂ) (α β : ℝ)\n    (ρ : renyiDensityState d) : Prop :=\n  ∀ σ : renyiDensityState d, renyiBelow U α β σ ρ → renyiBelow U α β ρ σ\n\n/-- Conjecture V.8 of Abdelkhalek et al. (arXiv:1509.00398v1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (U : Matrix.unitaryGroup (Fin d) ℂ) (α β α' β' : ℝ),\n    1 / 2 < α → 1 / 2 < β → 1 / 2 < α' → 1 / 2 < β' →\n    1 / α + 1 / β = 2 → 1 / α' + 1 / β' = 2 →\n    ∀ ρ : renyiDensityState d, renyiOptimal U α β ρ → renyiOptimal U α' β' ρ\n",
+    "state": "preparing",
+    "target_digest": "436de4344c154aebdceb16d7a14c995b4f54e4d844a240e3ec5a40a6b7da9e9f"
+  },
+  "target_id": "proposition"
+}
