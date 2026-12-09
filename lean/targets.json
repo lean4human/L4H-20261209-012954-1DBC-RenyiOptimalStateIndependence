@@ -24,6 +24,30 @@
           "value": "本题判断对固定的一对测量，能否用同一组量子态生成所有严格对偶 Rényi 阶数对下的帕累托边界。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one uses Shannon entropy, zero probability contributions use the continuous value, identical pairs give reflexive transfer, and dimension zero has no states. The extreme dual pair is expressly excluded in the source.",
+        "correspondence": {
+          "conclusion": "The same density matrix remains Pareto optimal at every other interior dual pair once it is optimal at one such pair.",
+          "correspondence": "All four substantive clauses in the frozen manuscript have explicit matching Lean definitions and quantifiers. Each pair of weak inequalities in both directions is equivalent to entropy equality. The amplitudes and probability laws are expressed in X coordinates.",
+          "definitions": "Finite quantum states are positive semidefinite complex trace-one matrices. Changing coordinates to X gives real diagonal measurement laws for rho and Uᴴ rho U. The entropy and Pareto ordering definitions are the ones in the fixed paper, with an allowed common natural log base.",
+          "hypotheses": "Arbitrary unitary overlap, arbitrary finite dimension, fixed rho, two pairs of real orders each strictly greater than one half and satisfying Eq. (2).",
+          "reviewer": "site-review-_U4CHdXXnuJktjmQ79oDOIrl3uZygrAxET3Vr_1DJ5U",
+          "scope": "The complete V.8 conjecture as posed in the fixed preprint. Its later endpoint exclusion is respected. V.6, V.7, V.9, and the earlier Englert et al. Shannon/Hadamard proposal have distinct scopes.",
+          "source_statement": "arXiv:1509.00398v1, §V.E, Conjecture V.8 on p. 21 and the explicit endpoint exclusion on p. 22. Eq. (2) on p. 2 and §II on p. 4 supply its duality, entropy and optimality definitions."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib CStarMatrix, Matrix.Order, NegMulLog and UnitaryGroup. Its sha256 matches the review coordinates and original publication input. The submitted proof references the single pinned TrureTuring result.",
+        "domains": "Finite-dimensional complex Hilbert spaces represented in an orthonormal basis by Fin d. The state and competitor range over all PSD trace-one matrices. The unitary group is unrestricted.",
+        "evidence": {
+          "audit_sha256": "d4b7f7c4efc8aa43eb74e79d5fc937cfa84d72193f2f9a5ab21b7d208734cbaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ef82c4ee8b0bae68be9dcba89c5b436209b274eaac588641d4a5018e5b0d64c"
+        },
+        "nonvacuity": "The two actual pairs (1,1) and (3/5,3) and the three-dimensional real orthogonal overlap in the pinned proof satisfy the domain and duality conditions. The first standard basis projector is optimal at the first pair among all density matrices, and a second projector strictly improves the second entropy at the second pair.",
+        "preparer": "site-publication-f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
+        "reviewer": "site-review-_U4CHdXXnuJktjmQ79oDOIrl3uZygrAxET3Vr_1DJ5U",
+        "source_sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c",
+        "target_digest": "436de4344c154aebdceb16d7a14c995b4f54e4d844a240e3ec5a40a6b7da9e9f"
+      },
       "source": {
         "authors": [
           "Kais Abdelkhalek",
@@ -41,7 +65,7 @@
         "revision": "f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
         "sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "436de4344c154aebdceb16d7a14c995b4f54e4d844a240e3ec5a40a6b7da9e9f"
     }
   }
