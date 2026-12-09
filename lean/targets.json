@@ -9,5 +9,40 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012954-1DBC-RenyiOptimalStateIndependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=(x_i)$ and $Y=(y_j)$ be orthonormal bases of a finite-dimensional complex Hilbert space, with overlap unitary $U_{ij}=\\langle x_i,y_j\\rangle$. For a density matrix $\\rho$, put $p_X^\\rho(i)=\\langle x_i,\\rho x_i\\rangle$ and $p_Y^\\rho(j)=\\langle y_j,\\rho y_j\\rangle$.\n\nFor a finite positive order $t$, write\n$$\nH_t(p)=\\frac{\\log\\sum_i p_i^t}{1-t}\\quad(t\\ne1),\\qquad\nH_1(p)=-\\sum_i p_i\\log p_i ,\n$$\nwith the continuous convention for zero masses. At orders $(\\alpha,\\beta)$, call $\\rho$ Pareto optimal if every density matrix $\\sigma$ with\n$$\nH_\\alpha(p_X^\\sigma)\\le H_\\alpha(p_X^\\rho),\\qquad\nH_\\beta(p_Y^\\sigma)\\le H_\\beta(p_Y^\\rho)\n$$\nhas equality in both coordinates.\n\nFor every fixed $U$, is every state that is Pareto optimal at one finite dual pair $(\\alpha,\\beta)$ also Pareto optimal at every finite dual pair $(\\alpha',\\beta')$, where all four orders are strictly greater than $1/2$ and\n$$\n\\frac1\\alpha+\\frac1\\beta=2,\\qquad \\frac1{\\alpha'}+\\frac1{\\beta'}=2?\n$$",
+          "title": "Abdelkhalek et al., Conjecture V.8 on independence of optimal states from the Rényi orders",
+          "value": "The proposition asks whether a single set of states can generate the Pareto boundary for every interior dual Rényi pair of a fixed measurement setup."
+        },
+        "zh": {
+          "statement": "设 $X=(x_i)$ 和 $Y=(y_j)$ 是有限维复希尔伯特空间的两组标准正交基，其重叠酉矩阵为 $U_{ij}=\\langle x_i,y_j\\rangle$。对任意密度矩阵 $\\rho$，记 $p_X^\\rho(i)=\\langle x_i,\\rho x_i\\rangle$、$p_Y^\\rho(j)=\\langle y_j,\\rho y_j\\rangle$。\n\n对有限的正阶数 $t$，记\n$$\nH_t(p)=\\frac{\\log\\sum_i p_i^t}{1-t}\\quad(t\\ne1),\\qquad\nH_1(p)=-\\sum_i p_i\\log p_i ,\n$$\n其中概率为零的项按连续延拓取值。若对每个满足\n$$\nH_\\alpha(p_X^\\sigma)\\le H_\\alpha(p_X^\\rho),\\qquad\nH_\\beta(p_Y^\\sigma)\\le H_\\beta(p_Y^\\rho)\n$$\n的密度矩阵 $\\sigma$，两个不等式均取等号，就称 $\\rho$ 在阶数对 $(\\alpha,\\beta)$ 下帕累托最优。\n\n对任意固定的 $U$，若同一个态在有限对偶对 $(\\alpha,\\beta)$ 下帕累托最优，它是否在每个有限对偶对 $(\\alpha',\\beta')$ 下也帕累托最优？四个阶数均严格大于 $1/2$，并且\n$$\n\\frac1\\alpha+\\frac1\\beta=2,\\qquad \\frac1{\\alpha'}+\\frac1{\\beta'}=2 .\n$$",
+          "title": "Abdelkhalek 等人的猜想 V.8：最优态是否独立于 Rényi 熵的阶数",
+          "value": "本题判断对固定的一对测量，能否用同一组量子态生成所有严格对偶 Rényi 阶数对下的帕累托边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kais Abdelkhalek",
+          "René Schwonnek",
+          "Hans Maassen",
+          "Fabian Furrer",
+          "Jörg Duhme",
+          "Philippe Raynal",
+          "Berthold-Georg Englert",
+          "Reinhard F. Werner"
+        ],
+        "locator": "Section V.E, Conjecture V.8, PDF p. 21, and the exclusion of $\\{1/2,\\infty\\}$ on pp. 21–22. Equation (2), p. 2, gives duality. Section II, p. 4, gives entropy and Pareto optimality.",
+        "path": "README.md",
+        "prior_credit": "Abdelkhalek et al. pose Conjecture V.8 and provide numerical motivation in Figure 4. Their Corollary IV.4 establishes transfer for states saturating the Maassen–Uffink bound. TrureTuring refutes Conjecture V.8 in D5.S3.Quantum.Information.RenyiOptimalStateDependenceRefutation.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a. For one three-dimensional overlap unitary, the first standard-basis projector is optimal at (1,1) among all density matrices. The second projector strictly dominates it at (3/5,3).",
+        "revision": "f5f0ddcc75ff399663fd14670e8ec279c5da29bd",
+        "sha256": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c"
+      },
+      "state": "preparing",
+      "target_digest": "436de4344c154aebdceb16d7a14c995b4f54e4d844a240e3ec5a40a6b7da9e9f"
+    }
+  }
 }
