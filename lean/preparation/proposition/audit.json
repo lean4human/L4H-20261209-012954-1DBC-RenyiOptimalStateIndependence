@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero has no trace-one state. In dimension one the only state gives point-mass laws.",
+      "clause": "states-and-measurements",
+      "conclusion": "renyiPX and renyiPY encode exactly the two measurement laws in the frozen statement.",
+      "definitions": "The positive cone of CStarMatrix is the positive semidefinite cone. The ordinary complex trace is one. In X coordinates the Born law is the real diagonal of rho. In Y coordinates it is the real diagonal of Uᴴ rho U, because the columns of U are the Y vectors. These are nonnegative real probability laws of total mass one.",
+      "dependencies": "Mathlib CStarMatrix, Matrix.Order and UnitaryGroup give the matrix types, order and unitary condition.",
+      "hypotheses": "The two orthonormal bases are fixed for the entropy comparison. Simultaneous coordinate change to the first basis preserves the laws.",
+      "nonvacuity": "Every positive dimension admits the standard basis projectors and the identity unitary. The fixed upstream refutation takes dimension 3.",
+      "quantifiers": "Every natural dimension, every complex unitary on Fin d, every density state and every competitor are allowed.",
+      "scope_and_credit": "ArXiv:1509.00398v1 pp. 2–4, Eq. (3) and the last paragraph of §I, use two projection-valued observables with d outcomes and arbitrary states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the Shannon branch applies. At a zero probability the contribution to the power sum or Shannon sum is zero. The extreme pair with infinite order is excluded by the source.",
+      "clause": "entropy",
+      "conclusion": "Both the paper’s entropy values up to positive scaling and all entropy comparisons agree with the target.",
+      "definitions": "Real.negMulLog is the continuous value -x log x. For positive finite alpha other than one, the sum of the real powers followed by logarithm and division by 1-alpha gives the Rényi entropy. Natural logarithms rescale the paper’s base-two coordinates by the same positive factor.",
+      "dependencies": "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog and real powers/logarithms.",
+      "hypotheses": "The target supplies alpha > 1/2 for each entropy order. On nonnegative normalized laws at least one probability is positive.",
+      "nonvacuity": "The Shannon pair (1,1) and the pair (3/5,3) both meet the positive finite order conditions.",
+      "quantifiers": "Entropy is evaluated at each of the four real finite orders and each of the two probability laws.",
+      "scope_and_credit": "The formula is Eq. (6), p. 4, of the fixed paper. The paragraph following it explicitly allows any common logarithm base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal entropy pairs are permitted. Any strict improvement in either coordinate combined with a weak improvement in the other violates optimality.",
+      "clause": "pareto-optimality",
+      "conclusion": "The reversed dominance implication is precisely the definition of optimality in §II p. 4.",
+      "definitions": "renyiBelow is the conjunction of the two weak entropy inequalities in §II. Reversal of both inequalities yields equality of both real coordinates.",
+      "dependencies": "The density-state subtype, measurement laws and Rényi entropy defined above, together with real inequality antisymmetry.",
+      "hypotheses": "The competing state weakly dominates rho in the two entropy coordinates. Mixed competitors are included.",
+      "nonvacuity": "For a fixed finite-dimensional unitary, the continuous nonnegative entropy coordinates have a Pareto minimum over the compact density-state space. The explicit witness in the pinned refutation is optimal at (1,1).",
+      "quantifiers": "All density matrices sigma compete with rho at the same unitary and same pair of orders.",
+      "scope_and_credit": "Eq. (7), p. 4, and the following paragraph of Abdelkhalek et al. define the entropy map and weak domination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical pairs give a tautological implication. Shannon order one is included. Neither ordering of the extreme pair {1/2, infinity} occurs.",
+      "clause": "transfer",
+      "conclusion": "If optimal at the initial pair, rho is optimal at the second pair. Universal quantification over the first and second pairs also gives the reverse transfer upon swapping them.",
+      "definitions": "The two reciprocal-sum identities are Eq. (2), and renyiOptimal is the preceding definition of optimality.",
+      "dependencies": "The earlier definitions supply measurement laws, entropy and Pareto optimality. The frozen target imports only Mathlib.",
+      "hypotheses": "All four real orders exceed one half and both reciprocal sums equal two. This is exactly the finite interior dual-pair range in Conjecture V.8 and the immediately following paragraph.",
+      "nonvacuity": "For (1,1) and (3/5,3), the reciprocal sums equal two and all orders exceed one half. TrureTuring constructs a qutrit unitary and first basis projector whose optimality transfers falsely.",
+      "quantifiers": "Every finite dimension, overlap unitary, ordered initial pair, ordered second pair and single density state. The same U and rho occur in both optimality predicates.",
+      "scope_and_credit": "Conjecture V.8, pp. 21–22, by the eight named authors in arXiv:1509.00398v1. Corollary IV.4 proves transfer for MU equality states. The independent conjectures V.6, V.7 and V.9 address product states, Fourier tensor decomposition and symmetric representatives. The proposed full negation is the TrureTuring declaration D5.S3.Quantum.Information.RenyiOptimalStateDependenceRefutation.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ef82c4ee8b0bae68be9dcba89c5b436209b274eaac588641d4a5018e5b0d64c",
+  "repository": "lean4human/L4H-20261209-012954-1DBC-RenyiOptimalStateIndependence",
+  "reviewer_operation": "site-review-_U4CHdXXnuJktjmQ79oDOIrl3uZygrAxET3Vr_1DJ5U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 PDF and extracted text contain the exact Conjecture V.8 and its endpoint exclusion. Page 2 Eq. (2), pp. 3–4 and Eq. (6)–(7) define all mathematical objects used. Both language statements and assumptions match these definitions. Every substantive condition is anchored below. The paper proves equality-state transfer in Corollary IV.4 and supplies numerical motivation in Fig. 4 for the general conjecture. The paper itself leaves V.8 open. The eight authors and submission date match p. 1 of the fixed PDF. Journal citation is bibliographic and this review fixes the arXiv v1 text. The 678 public and 690 recorded administrator/publication entries and later batch queue were compared. V.6, V.7 and V.9 have distinct problem IDs, with no equivalent V.8 record found.",
+  "source_digest": "c88e9cfc86a24a0ea362c527a471b102ca412f63aef5dd260e9534bf0d9f2c2c",
+  "target_id": "proposition"
+}
